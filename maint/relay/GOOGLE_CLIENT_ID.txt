@@ -1,1 +1,2 @@
-# Google OAuth 用戶端 ID（公開值，不是祕密）。建好後把整串貼在下一行；留空＝登入功能顯示「尚未設定」。
+# Google OAuth 用戶端 ID（公開值，不是祕密）。
+107468387279-ir4tlji5rf46qg5q3d5ha7tcrec6lrt2.apps.googleusercontent.com

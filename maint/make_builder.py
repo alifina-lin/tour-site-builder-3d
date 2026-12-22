@@ -18,7 +18,7 @@ relay = (here / "relay/RELAY_URL.txt").read_text(encoding="utf-8").strip() if (h
 for k in ("__ENGINE__", "__SAMPLE__", "/*__AI_CSS__*/", "<!--__AI_HTML__-->", "/*__AI_JS__*/", "__PDFJS_LIB__", "__PDFJS_WORKER__"):
     assert src.count(k) == 1, k
 cid = (here / "relay/GOOGLE_CLIENT_ID.txt").read_text(encoding="utf-8").strip() if (here / "relay/GOOGLE_CLIENT_ID.txt").exists() else ""
-cid = "" if cid.startswith("#") else cid
+cid = next((l.strip() for l in cid.splitlines() if l.strip() and not l.strip().startswith("#")), "")
 doms = [l.strip() for l in (here / "relay/ALLOWED_DOMAINS.txt").read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")] if (here / "relay/ALLOWED_DOMAINS.txt").exists() else ["g.nccu.edu.tw", "mail2.nccu.tw"]
 aijs = rd("shared/nccu-login.js") + "\n" + rd("ai/pii.js") + "\n" + rd("ai/docread.js") + "\n" + rd("ai/ai.js").replace("__RELAY_URL__", js(relay)).replace("__GOOGLE_CLIENT_ID__", js(cid)).replace("__ALLOWED_DOMAINS__", json.dumps(doms))
 out = (src.replace("__ENGINE__", js(engine)).replace("__SAMPLE__", js(sample))

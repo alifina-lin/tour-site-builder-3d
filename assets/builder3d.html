@@ -564,8 +564,8 @@ const DocRead=(function(){
 
 /* ── 用 AI 整理文件：上傳 → 個資檢查 → 經由中繼站送 AI → 兩段式（先說明、你確認後再產出導覽網站資料） ──
    金鑰不在這個頁面裡；頁面只認得「中繼站網址」。AI 功能要用政大 Google 帳號登入（g.nccu.edu.tw／mail2.nccu.tw）：沒登入就不顯示上傳區、也不會連閘道。這是禮貌性的閘門，真正的用量限制在中繼站（每日上限）與 AI 服務 金鑰額度。中繼站程式見 maint/relay/Code.gs。 */
-const RELAY_DEFAULT="";
-const GOOGLE_CLIENT_ID="";
+const RELAY_DEFAULT="https://script.google.com/macros/s/AKfycbz_mAEiEmTJGFxa9NjipyjrAOL9jhfcEygmtBsapay8THFy9R2jB1MP3t7TFrVZJuUobw/exec";
+const GOOGLE_CLIENT_ID="107468387279-ir4tlji5rf46qg5q3d5ha7tcrec6lrt2.apps.googleusercontent.com";
 const ALLOWED_DOMAINS=["g.nccu.edu.tw", "mail2.nccu.tw"];
 (function(){
  const MAXDOC=500000,store={get(k,s){try{return(s?sessionStorage:localStorage).getItem(k)||""}catch(e){return""}},set(k,v,s){try{(s?sessionStorage:localStorage).setItem(k,v)}catch(e){}}};
