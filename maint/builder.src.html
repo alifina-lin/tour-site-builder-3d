@@ -42,7 +42,7 @@ dialog{width:min(720px,94vw);max-height:88vh;border:0;border-radius:16px;padding
 <header><h1><svg class="logo" viewBox="0 0 32 28" width="34" height="30" aria-hidden="true"><path d="M5 13l5.5-5.5h11L27 13l-5.5 5.5h-11z" fill="#8fbf7a"/><path d="M5 13l5.5 5.5v5L5 18z" fill="#b98f5e"/><path d="M10.5 18.5h11v5h-11z" fill="#a47a4b"/><path d="M21.5 18.5L27 13v5l-5.5 5.5z" fill="#8f6a3f"/><path d="M16 5.2l3.6 1.9L16 9l-3.6-1.9z" fill="#f0a98c"/><path d="M12.4 7.1L16 9v4.2l-3.6-1.9z" fill="#c8643b"/><path d="M16 9l3.6-1.9v4.2L16 13.2z" fill="#a94f2c"/></svg><span>NCCU 3D導覽網站小幫手</span><button type="button" id="about" class="info" aria-label="關於這個小工具" title="關於這個小工具"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7.6" r="1.4" fill="currentColor"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></h1></header>
 <main>
  <section class="col" aria-label="貼上內容">
-  <div id="aibar"><div class="aibtn"><button type="button" id="aiopen" class="pri">用 AI 整理文件</button><span class="mut">上傳 Word、簡報、Excel、PDF，AI 幫你整理成導覽網站資料。</span></div><button type="button" id="how" class="lnk">或：自己找 AI 把原始資料整理成導覽網站資料（點這裡看怎麼做）</button></div>
+  <div id="aibar"><div class="aibtn"><button type="button" id="aiopen" class="pri">用 AI 整理文件</button><span class="mut">上傳 Word、簡報、Excel、PDF，AI 幫你整理成導覽網站資料。</span></div><button type="button" id="how" hidden>手動整理說明</button></div>
   <textarea id="src" spellcheck="false" aria-label="導覽網站資料" placeholder="把導覽網站資料貼在這裡～&#10;（每張表前面有「## 1_全站設定」這類標題；&#10;可以是 AI 給的表格，也可以直接從 Excel 複製貼上）"></textarea>
   <div class="row"><button id="load">載入範例看看</button><button id="file">從檔案載入</button><button id="dl" class="pri" disabled>下載我的導覽網站</button></div>
   <div id="msg" aria-live="polite"></div>
@@ -198,7 +198,7 @@ function aiPrompt(){
  "10. 我修改之後，每次都重新輸出完整的導覽網站資料。"].join("\n")}
 (function(){const d=$("#dlg2");if(!d)return;$("#about").onclick=()=>typeof d.showModal==="function"?d.showModal():d.setAttribute("open","");$("#dx2").onclick=()=>d.close?d.close():d.removeAttribute("open");d.addEventListener("click",e=>{if(e.target===d)d.close()})})();
 (function(){const d=$("#dlg");if(!d)return;const open=()=>{$("#pt").textContent=aiPrompt();$("#cpok").textContent="";typeof d.showModal==="function"?d.showModal():d.setAttribute("open","")};
- $("#how").onclick=open;$("#dx").onclick=()=>d.close?d.close():d.removeAttribute("open");
+ {const hw=$("#how");if(hw)hw.onclick=open}$("#dx").onclick=()=>d.close?d.close():d.removeAttribute("open");
  d.addEventListener("click",e=>{if(e.target===d)d.close()});
  $("#cp").onclick=async()=>{const txt=aiPrompt();try{await navigator.clipboard.writeText(txt);$("#cpok").textContent="已複製～去貼給 AI 吧"}catch(e){const r=document.createRange();r.selectNodeContents($("#pt"));const se=getSelection();se.removeAllRanges();se.addRange(r);$("#cpok").textContent="請按 Ctrl／⌘ + C 複製（已幫你選好）"}}})();
 /*__AI_JS__*/

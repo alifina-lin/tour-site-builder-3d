@@ -58,7 +58,7 @@ dialog{width:min(720px,94vw);max-height:88vh;border:0;border-radius:16px;padding
 <header><h1><svg class="logo" viewBox="0 0 32 28" width="34" height="30" aria-hidden="true"><path d="M5 13l5.5-5.5h11L27 13l-5.5 5.5h-11z" fill="#8fbf7a"/><path d="M5 13l5.5 5.5v5L5 18z" fill="#b98f5e"/><path d="M10.5 18.5h11v5h-11z" fill="#a47a4b"/><path d="M21.5 18.5L27 13v5l-5.5 5.5z" fill="#8f6a3f"/><path d="M16 5.2l3.6 1.9L16 9l-3.6-1.9z" fill="#f0a98c"/><path d="M12.4 7.1L16 9v4.2l-3.6-1.9z" fill="#c8643b"/><path d="M16 9l3.6-1.9v4.2L16 13.2z" fill="#a94f2c"/></svg><span>NCCU 3D導覽網站小幫手</span><button type="button" id="about" class="info" aria-label="關於這個小工具" title="關於這個小工具"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7.6" r="1.4" fill="currentColor"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></h1></header>
 <main>
  <section class="col" aria-label="貼上內容">
-  <div id="aibar"><div class="aibtn"><button type="button" id="aiopen" class="pri">用 AI 整理文件</button><span class="mut">上傳 Word、簡報、Excel、PDF，AI 幫你整理成導覽網站資料。</span></div><button type="button" id="how" class="lnk">或：自己找 AI 把原始資料整理成導覽網站資料（點這裡看怎麼做）</button></div>
+  <div id="aibar"><div class="aibtn"><button type="button" id="aiopen" class="pri">用 AI 整理文件</button><span class="mut">上傳 Word、簡報、Excel、PDF，AI 幫你整理成導覽網站資料。</span></div><button type="button" id="how" hidden>手動整理說明</button></div>
   <textarea id="src" spellcheck="false" aria-label="導覽網站資料" placeholder="把導覽網站資料貼在這裡～&#10;（每張表前面有「## 1_全站設定」這類標題；&#10;可以是 AI 給的表格，也可以直接從 Excel 複製貼上）"></textarea>
   <div class="row"><button id="load">載入範例看看</button><button id="file">從檔案載入</button><button id="dl" class="pri" disabled>下載我的導覽網站</button></div>
   <div id="msg" aria-live="polite"></div>
@@ -89,18 +89,23 @@ dialog{width:min(720px,94vw);max-height:88vh;border:0;border-radius:16px;padding
 <p>v2.0（2026-12-21）：新增「用 AI 整理文件」（含個資檢查）。</p>
 </div></dialog>
 <dialog id="aidlg" aria-labelledby="aidt"><div class="dh"><h2 id="aidt">用 AI 整理文件</h2><button type="button" id="aix" aria-label="關閉">關閉</button></div><div class="db">
-<div class="note" id="aiprivacy"><b>使用前，先看這裡（約 30 秒）</b>
-<p><b>小幫手會幫你做：</b></p>
-<ul>
-<li>在你的瀏覽器裡，先掃描文字有沒有身分證字號、手機與市話、email、地址、生日、銀行帳號、學號。</li>
-<li>掃到就<b>不讓你送出</b>，直到你處理掉（改掉、刪掉、一鍵遮罩），或確認那一類本來就是公開資訊。</li>
-<li>只有你按下「請 AI 整理」，文字才會經由中繼站送給 AI；中繼站不記錄、不保存文件內容。</li>
-</ul>
-<p><b>需要你負責的：</b>掃描只認得格式明確的項目，<b>人名、「某同學因故休學」這類敘述式的個資它抓不到</b>。送出前，請你自己把文字框從頭到尾看一遍。</p>
-<p><b>你要做的：</b>選檔案 → 看檢查結果，處理有標示的項目 → 自己再看一遍 → 勾選確認 → 送出。不確定能不能公開的內容，就不要放。</p></div>
 <div id="aigate" class="note" hidden aria-live="polite"><div id="aigatemsg"></div><div class="row"><span id="aigatebtn"></span><button type="button" id="aigatehow">改用「自己找 AI 整理」的方式</button></div></div>
 <div id="aimain" hidden>
 <div class="row mut"><span id="aiwho"></span><button type="button" id="aisignout">登出</button></div>
+<details class="note" id="aiprivacy"><summary><b>上傳前先掃描有無個資</b></summary>
+<p><b>怎麼用</b></p>
+<ol>
+<li>選擇檔案（或把文字貼進文字框）。</li>
+<li>看個資檢查結果，把有標示的項目改掉、刪掉或一鍵遮罩。</li>
+<li>自己把文字從頭到尾看一遍，勾選確認，再送出。</li>
+<li>AI 先用幾句話說明它怎麼整理；沒問題再按「定案」產生導覽網站資料（定案後就鎖定，不能重複產生）。</li>
+</ol>
+<p><b>小幫手的限制</b></p>
+<ul>
+<li>只能掃出格式明確的個資（身分證字號、電話、email、地址、生日、銀行帳號、學號）。<b>人名、「某同學因故休學」這類敘述抓不到，請你自己把關。</b></li>
+<li>AI 可能會漏掉或理解錯，請核對預覽。</li>
+<li>不確定能不能公開的內容，就不要放。</li>
+</ul></details>
 <h3>① 放入文件</h3>
 <div class="row"><button type="button" id="aipick" class="pri">選擇檔案</button><span class="mut">支援 docx、pptx、xlsx、pdf（要有文字）、txt、md、csv；也可以直接把文字貼在下面。</span></div>
 <input type="file" id="aifile" accept=".txt,.md,.markdown,.csv,.tsv,.json,.html,.htm,.docx,.pptx,.xlsx,.pdf" hidden>
@@ -261,7 +266,7 @@ function aiPrompt(){
  "10. 我修改之後，每次都重新輸出完整的導覽網站資料。"].join("\n")}
 (function(){const d=$("#dlg2");if(!d)return;$("#about").onclick=()=>typeof d.showModal==="function"?d.showModal():d.setAttribute("open","");$("#dx2").onclick=()=>d.close?d.close():d.removeAttribute("open");d.addEventListener("click",e=>{if(e.target===d)d.close()})})();
 (function(){const d=$("#dlg");if(!d)return;const open=()=>{$("#pt").textContent=aiPrompt();$("#cpok").textContent="";typeof d.showModal==="function"?d.showModal():d.setAttribute("open","")};
- $("#how").onclick=open;$("#dx").onclick=()=>d.close?d.close():d.removeAttribute("open");
+ {const hw=$("#how");if(hw)hw.onclick=open}$("#dx").onclick=()=>d.close?d.close():d.removeAttribute("open");
  d.addEventListener("click",e=>{if(e.target===d)d.close()});
  $("#cp").onclick=async()=>{const txt=aiPrompt();try{await navigator.clipboard.writeText(txt);$("#cpok").textContent="已複製～去貼給 AI 吧"}catch(e){const r=document.createRange();r.selectNodeContents($("#pt"));const se=getSelection();se.removeAllRanges();se.addRange(r);$("#cpok").textContent="請按 Ctrl／⌘ + C 複製（已幫你選好）"}}})();
 /* NCCULogin — 政大 Google 帳號登入（共用模組）
@@ -634,9 +639,9 @@ const ALLOWED_DOMAINS=["g.nccu.edu.tw", "mail2.nccu.tw"];
   msg.textContent=(NCCULogin.lastError?NCCULogin.lastError+"　":"")+"AI 整理文件需要用政大的 Google 帳號（"+ALLOWED_DOMAINS.map(x=>"@"+x).join("、")+"）登入。登入只用來確認你是政大人，並限制每人每天的使用次數；本頁不會取得你的信件、雲端硬碟等資料。";
   NCCULogin.render(btn);
  }
+ $("#aigatehow").onclick=()=>{d.close();const h=$("#how");if(h)h.click()};
  NCCULogin.onChange(()=>{if(d.open)checkLogin()});
  $("#aisignout").onclick=()=>{NCCULogin.signOut()};
- $("#aigatehow").onclick=()=>{d.close();const h=$("#how");if(h){h.click&&h.click();h.scrollIntoView&&h.scrollIntoView()}};
  /* 設定 */
  const loadSettings=()=>{$("#airelay").value=store.get("tsb_relay");const m=store.get("tsb_model");if(m)$("#aimodel").value=m;if(!relayUrl())$("#aiset").open=true};
  $("#airelay").addEventListener("input",()=>{store.set("tsb_relay",$("#airelay").value.trim());gate()});

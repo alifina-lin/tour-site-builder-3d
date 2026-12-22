@@ -70,9 +70,9 @@ const ALLOWED_DOMAINS=__ALLOWED_DOMAINS__;
   msg.textContent=(NCCULogin.lastError?NCCULogin.lastError+"　":"")+"AI 整理文件需要用政大的 Google 帳號（"+ALLOWED_DOMAINS.map(x=>"@"+x).join("、")+"）登入。登入只用來確認你是政大人，並限制每人每天的使用次數；本頁不會取得你的信件、雲端硬碟等資料。";
   NCCULogin.render(btn);
  }
+ $("#aigatehow").onclick=()=>{d.close();const h=$("#how");if(h)h.click()};
  NCCULogin.onChange(()=>{if(d.open)checkLogin()});
  $("#aisignout").onclick=()=>{NCCULogin.signOut()};
- $("#aigatehow").onclick=()=>{d.close();const h=$("#how");if(h){h.click&&h.click();h.scrollIntoView&&h.scrollIntoView()}};
  /* 設定 */
  const loadSettings=()=>{$("#airelay").value=store.get("tsb_relay");const m=store.get("tsb_model");if(m)$("#aimodel").value=m;if(!relayUrl())$("#aiset").open=true};
  $("#airelay").addEventListener("input",()=>{store.set("tsb_relay",$("#airelay").value.trim());gate()});

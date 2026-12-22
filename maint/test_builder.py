@@ -20,7 +20,7 @@ with sync_playwright() as p:
     pg.click("#about"); pg.wait_for_timeout(200)
     ok(pg.evaluate("document.getElementById('dlg2').open") and "行政諮詢組 Ali 與 Claude Code" in pg.inner_text("#dlg2") and "單機瀏覽或自行上傳到伺服器皆可" in pg.inner_text("#dlg2") and "設計原則" not in pg.inner_text("#dlg2"), "標題右側 info：開啟「關於」視窗且內容完整")
     pg.keyboard.press("Escape"); pg.wait_for_timeout(150)
-    pg.click("#how"); pg.wait_for_timeout(200)
+    pg.evaluate("document.getElementById('how').click()"); pg.wait_for_timeout(200)
     ok(pg.evaluate("document.getElementById('dlg').open"), "點「請 AI 整理…」會開說明視窗")
     ptxt = pg.inner_text("#pt")
     ok(all(("## %d_" % i) in ptxt for i in range(1,7)) and "| 代號 | 名稱 | 識別色 | 一句話定位 | 隱喻造型 | 地面 | 邊界 |" in ptxt, "指令內含六張表標題與一字不差的欄位")
@@ -55,7 +55,7 @@ with sync_playwright() as p:
     ok('"template":"islands"' in pg.evaluate("document.querySelector('#pv iframe').srcdoc"), "版型：可以切回小島")
     # 手機版
     m = new(390,844); m.click("#load"); m.wait_for_timeout(3000)
-    ok(m.evaluate("document.documentElement.scrollWidth<=window.innerWidth+1"), "手機：沒有橫向捲動"); m.click("#how"); m.wait_for_timeout(200); ok(m.evaluate("(()=>{const r=document.getElementById('dlg').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})()"), "手機：說明視窗不超出螢幕"); m.keyboard.press("Escape"); m.screenshot(path=str(out/"b2_mobile.png"))
+    ok(m.evaluate("document.documentElement.scrollWidth<=window.innerWidth+1"), "手機：沒有橫向捲動"); m.evaluate("document.getElementById('how').click()"); m.wait_for_timeout(200); ok(m.evaluate("(()=>{const r=document.getElementById('dlg').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})()"), "手機：說明視窗不超出螢幕"); m.keyboard.press("Escape"); m.screenshot(path=str(out/"b2_mobile.png"))
     # 髒資料：Tab 分隔、參照錯誤、惡意字串
     bad = sample.replace("| e2 |","| e9 |",1) if "| e2 |" in sample else sample
     pg.evaluate("t => window.__b.setText(t)", bad.replace("e1","eX",1)); pg.wait_for_timeout(300)

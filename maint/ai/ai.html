@@ -1,16 +1,21 @@
 <dialog id="aidlg" aria-labelledby="aidt"><div class="dh"><h2 id="aidt">用 AI 整理文件</h2><button type="button" id="aix" aria-label="關閉">關閉</button></div><div class="db">
-<div class="note" id="aiprivacy"><b>使用前，先看這裡（約 30 秒）</b>
-<p><b>小幫手會幫你做：</b></p>
-<ul>
-<li>在你的瀏覽器裡，先掃描文字有沒有身分證字號、手機與市話、email、地址、生日、銀行帳號、學號。</li>
-<li>掃到就<b>不讓你送出</b>，直到你處理掉（改掉、刪掉、一鍵遮罩），或確認那一類本來就是公開資訊。</li>
-<li>只有你按下「請 AI 整理」，文字才會經由中繼站送給 AI；中繼站不記錄、不保存文件內容。</li>
-</ul>
-<p><b>需要你負責的：</b>掃描只認得格式明確的項目，<b>人名、「某同學因故休學」這類敘述式的個資它抓不到</b>。送出前，請你自己把文字框從頭到尾看一遍。</p>
-<p><b>你要做的：</b>選檔案 → 看檢查結果，處理有標示的項目 → 自己再看一遍 → 勾選確認 → 送出。不確定能不能公開的內容，就不要放。</p></div>
 <div id="aigate" class="note" hidden aria-live="polite"><div id="aigatemsg"></div><div class="row"><span id="aigatebtn"></span><button type="button" id="aigatehow">改用「自己找 AI 整理」的方式</button></div></div>
 <div id="aimain" hidden>
 <div class="row mut"><span id="aiwho"></span><button type="button" id="aisignout">登出</button></div>
+<details class="note" id="aiprivacy"><summary><b>上傳前先掃描有無個資</b></summary>
+<p><b>怎麼用</b></p>
+<ol>
+<li>選擇檔案（或把文字貼進文字框）。</li>
+<li>看個資檢查結果，把有標示的項目改掉、刪掉或一鍵遮罩。</li>
+<li>自己把文字從頭到尾看一遍，勾選確認，再送出。</li>
+<li>AI 先用幾句話說明它怎麼整理；沒問題再按「定案」產生導覽網站資料（定案後就鎖定，不能重複產生）。</li>
+</ol>
+<p><b>小幫手的限制</b></p>
+<ul>
+<li>只能掃出格式明確的個資（身分證字號、電話、email、地址、生日、銀行帳號、學號）。<b>人名、「某同學因故休學」這類敘述抓不到，請你自己把關。</b></li>
+<li>AI 可能會漏掉或理解錯，請核對預覽。</li>
+<li>不確定能不能公開的內容，就不要放。</li>
+</ul></details>
 <h3>① 放入文件</h3>
 <div class="row"><button type="button" id="aipick" class="pri">選擇檔案</button><span class="mut">支援 docx、pptx、xlsx、pdf（要有文字）、txt、md、csv；也可以直接把文字貼在下面。</span></div>
 <input type="file" id="aifile" accept=".txt,.md,.markdown,.csv,.tsv,.json,.html,.htm,.docx,.pptx,.xlsx,.pdf" hidden>
