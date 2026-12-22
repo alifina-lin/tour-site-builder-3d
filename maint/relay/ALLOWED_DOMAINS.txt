@@ -1,0 +1,3 @@
+# 允許登入的 email 網域，一行一個
+g.nccu.edu.tw
+mail2.nccu.tw

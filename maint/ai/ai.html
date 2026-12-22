@@ -1,0 +1,47 @@
+<dialog id="aidlg" aria-labelledby="aidt"><div class="dh"><h2 id="aidt">用 AI 整理文件</h2><button type="button" id="aix" aria-label="關閉">關閉</button></div><div class="db">
+<div class="note" id="aiprivacy"><b>使用前，先看這裡（約 30 秒）</b>
+<p><b>小幫手會幫你做：</b></p>
+<ul>
+<li>在你的瀏覽器裡，先掃描文字有沒有身分證字號、手機與市話、email、地址、生日、銀行帳號、學號。</li>
+<li>掃到就<b>不讓你送出</b>，直到你處理掉（改掉、刪掉、一鍵遮罩），或確認那一類本來就是公開資訊。</li>
+<li>只有你按下「請 AI 整理」，文字才會經由中繼站送給 AI；中繼站不記錄、不保存文件內容。</li>
+</ul>
+<p><b>需要你負責的：</b>掃描只認得格式明確的項目，<b>人名、「某同學因故休學」這類敘述式的個資它抓不到</b>。送出前，請你自己把文字框從頭到尾看一遍。</p>
+<p><b>你要做的：</b>選檔案 → 看檢查結果，處理有標示的項目 → 自己再看一遍 → 勾選確認 → 送出。不確定能不能公開的內容，就不要放。</p></div>
+<div id="aigate" class="note" hidden aria-live="polite"><div id="aigatemsg"></div><div class="row"><span id="aigatebtn"></span><button type="button" id="aigatehow">改用「自己找 AI 整理」的方式</button></div></div>
+<div id="aimain" hidden>
+<div class="row mut"><span id="aiwho"></span><button type="button" id="aisignout">登出</button></div>
+<h3>① 放入文件</h3>
+<div class="row"><button type="button" id="aipick" class="pri">選擇檔案</button><span class="mut">支援 docx、pptx、xlsx、pdf（要有文字）、txt、md、csv；也可以直接把文字貼在下面。</span></div>
+<input type="file" id="aifile" accept=".txt,.md,.markdown,.csv,.tsv,.json,.html,.htm,.docx,.pptx,.xlsx,.pdf" hidden>
+<div id="ainote" class="mut" aria-live="polite"></div>
+<textarea id="aitext" spellcheck="false" aria-label="要送給 AI 的文字" placeholder="文件的文字會出現在這裡。你可以直接貼上、修改，或刪掉不想送出的段落。"></textarea>
+<div class="mut" id="aicount"></div>
+<h3>② 個資檢查</h3>
+<div id="aipii" aria-live="polite"></div>
+<h3>③ 確認並送出</h3>
+<label class="chk"><input type="checkbox" id="aiok"> <span>我確認：這段文字不含個資，或已處理，或其中的聯絡資訊本來就是公開的。我了解文字會送到 AI 服務。</span></label>
+<div class="row"><label class="mut">模型 <select id="aimodel"><option value="sonnet">Claude Sonnet 5.5（建議）</option><option value="haiku">Claude Haiku 5.5（較省）</option></select></label><button type="button" id="aigo" class="pri" disabled>請 AI 整理</button></div>
+<div id="aiwhy" class="mut" aria-live="polite"></div>
+<div id="aistat" class="mut" role="status" aria-live="polite"></div>
+<div id="aistep2" hidden>
+<h3>④ AI 的整理說明</h3>
+<pre id="aiexp" tabindex="0"></pre>
+<label class="mut" for="aifb">想調整的地方，用口語說就好（例如：第二個分類改名為「帳號與網路」）。可以來回討論，說明改到滿意再定案；沒有要改，直接按「定案」。</label>
+<textarea id="aifb" class="short" spellcheck="false" placeholder="例如：導覽主線從網路服務開始；少放一點技術名詞"></textarea>
+<div class="row"><button type="button" id="aidisc">送出意見，請 AI 修改說明</button><button type="button" id="aigo2" class="pri">定案，產生導覽網站資料</button></div>
+<div id="aistat2" class="mut" role="status" aria-live="polite"></div>
+</div>
+<div id="aidone" hidden>
+<h3>⑤ 結果</h3>
+<div id="airesult"></div>
+<p class="mut" id="ailocked">已定案並產生。如果要重來，請回到上面按「請 AI 整理」重新開始。</p>
+<div class="row"><button type="button" id="aifix" hidden>請 AI 照上面的提醒修正</button><button type="button" id="aiclose" class="pri">關閉，看預覽</button></div>
+</div>
+<details id="aiset"><summary>AI 連線設定</summary>
+<div class="mut">管理者部署好 AI 閘道後，把網址貼在這裡（只存在這個瀏覽器）。</div>
+<label>閘道網址<input type="url" id="airelay" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
+<div class="row"><button type="button" id="aiping">測試連線</button><span id="aipingr" class="mut" aria-live="polite"></span></div>
+</details>
+</div>
+</div></dialog>

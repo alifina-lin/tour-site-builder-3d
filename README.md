@@ -10,7 +10,7 @@
 
 原始碼：https://github.com/alifina-lin/tour-site-builder-3d　發佈後的小幫手網址：https://alifina-lin.github.io/tour-site-builder-3d/（產生的導覽網站「關於本站」會連到這裡，網址寫在引擎的 `HELPER_URL`）
 
-想先看效果：打開 `index.html`（與 `assets/builder3d.html` 相同；放到 GitHub Pages 就有網址可分享），按「載入範例看看」。頁面左上的「請 AI 把原始資料整理成六張表」會說明做法，並附可複製的指令。
+想先看效果：打開 `index.html`（與 `assets/builder3d.html` 相同；放到 GitHub Pages 就有網址可分享），按「載入範例看看」。頁面左上有兩條路：①「用 AI 整理文件」——上傳 docx／pptx／xlsx／pdf／txt，先在瀏覽器檢查個資（有個資預設不能送出），再經由 AI 中繼站送 myai168 整理成六張表（需先部署中繼站，見 `references/AI中繼站部署說明.md`；此功能需用政大 Google 帳號登入，見 `references/Google登入與閘道設定說明.md`；其他功能不受限）；②「自己找 AI 整理」——附可複製的指令，貼給任何 AI 使用，不需要中繼站。
 
 ## 資料夾
 
@@ -22,6 +22,8 @@ assets/builder3d.html 小幫手頁面：貼六張表→預覽→下載（流程 
 references/           設計規格、欄位說明、語氣、新增場景範本
 examples/             範例（虛構資料）
 maint/                維護者工具：重組小幫手頁面、測試；legacy-v1/ 是舊版引擎原始碼
+maint/ai/             「用 AI 整理文件」的原始碼：pii.js（個資偵測）、docread.js（讀檔）、ai.js（流程）、vendor/（pdf.js，見 NOTICE.md）
+maint/relay/          AI 中繼站（Google Apps Script）Code.gs；金鑰只放在 Script 屬性，不進本專案
 ```
 
 ## 現況與限制
