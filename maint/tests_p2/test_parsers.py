@@ -59,6 +59,7 @@ def test_unknown_columns_ask_for_mapping(box):
     pg.select_option("#dmap select[data-role=name]", "乙欄")
     pg.select_option("#dmap select[data-role=intro]", "丙欄")
     pg.click("#dapply")
+    pg.wait_for_function("document.querySelector('#src').value.includes('1_全站設定')")
     r = tables(pg)
     assert [c["名稱"] for c in r["X"]["2_類別表"]] == ["帳號"]
     assert [e["名稱"] for e in r["X"]["4_實體表"]] == ["單一登入"]

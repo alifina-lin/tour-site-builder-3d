@@ -1,0 +1,22 @@
+<dialog id="ddlg" aria-labelledby="ddt"><div class="dh"><h2 id="ddt">匯入文件（不用 AI）</h2><button type="button" id="dx3">關閉</button></div><div class="db">
+<p>檔案只在你的瀏覽器裡讀取，不會上傳。依標題層級或欄名直接整理，不改寫你的文字。</p>
+<p><label for="dfile">選擇檔案（.docx、.pptx、.xlsx、.md、.txt）</label><br><input type="file" id="dfile" accept=".docx,.pptx,.xlsx,.md,.markdown,.txt"></p>
+<p><label for="dtext">或貼上簡報大綱、Markdown（用縮排、編號或 # 表示層級）</label></p>
+<textarea id="dtext" class="short" spellcheck="false"></textarea>
+<div class="row"><button type="button" id="dgo" class="pri">轉成導覽資料</button></div>
+<p id="derr" role="alert"></p>
+<fieldset id="dmap" hidden><legend>欄位對應</legend>
+<label>分類 <select data-role="category"></select></label>
+<label>名稱 <select data-role="name"></select></label>
+<label>簡介 <select data-role="intro"></select></label>
+<label>亮點 <select data-role="highlight"></select></label>
+<button type="button" id="dapply" class="pri">套用</button></fieldset>
+</div></dialog>
+<dialog id="edlg" aria-labelledby="edt"><div class="dh"><h2 id="edt">表格修補</h2><button type="button" id="ex">完成</button></div><div class="db">
+<h3>需要處理的地方（點一下跳到該格）</h3>
+<ul id="diag"></ul>
+<div class="row"><button type="button" id="fix" class="pri">自動修補可安全處理的項目</button><button type="button" id="undo">復原</button></div>
+<p id="estat" role="status"></p>
+<label for="esheet">表格</label> <select id="esheet"></select>
+<div id="egridwrap" tabindex="0" role="region" aria-label="表格內容"><table id="egrid"></table></div>
+</div></dialog>

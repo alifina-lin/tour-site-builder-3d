@@ -1,0 +1,9 @@
+#edlg{margin:auto auto auto 8px;width:min(680px,96vw)}#edlg::backdrop{background:rgba(30,40,50,.15)}
+#ddlg select,#edlg select{font:inherit;margin:4px 10px 4px 0}#dtext{min-height:140px;flex:none}
+#derr{color:#9b2c1f;font-weight:700}#dmap{border:1px solid var(--line);border-radius:10px}
+#notes{background:#fff7ea;border:1px solid #f0d9ae;border-radius:12px;padding:8px 12px;font-size:13px;max-height:22%;overflow:auto}#notes ul{margin:2px 0;padding-left:18px}
+#diag{max-height:160px;overflow:auto;padding-left:18px}#diag button{font-weight:400;text-align:left;margin:2px 0;padding:4px 8px}
+#egridwrap{overflow:auto;max-height:38vh;border:1px solid var(--line);border-radius:10px;margin-top:6px}
+#egrid{border-collapse:collapse;font-size:13px}#egrid th,#egrid td{border:1px solid var(--line);padding:2px 4px;white-space:nowrap}
+#egrid input{font:inherit;min-width:110px;border:1px solid #9aa5ae;border-radius:4px;padding:3px}
+#egrid input:focus-visible,#dfile:focus-visible,select:focus-visible,#egridwrap:focus-visible{outline:3px solid #1d4ed8;outline-offset:1px}

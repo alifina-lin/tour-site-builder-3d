@@ -36,15 +36,18 @@ dialog{width:min(720px,94vw);max-height:88vh;border:0;border-radius:16px;padding
 @media(max-width:820px){main{grid-template-columns:1fr;height:auto}.col{min-height:auto}textarea{min-height:200px}#pv{height:70vh;flex:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /*__AI_CSS__*/
+/*__DIRECT_CSS__*/
 </style>
 </head>
 <body>
 <header><h1><svg class="logo" viewBox="0 0 32 28" width="34" height="30" aria-hidden="true"><path d="M5 13l5.5-5.5h11L27 13l-5.5 5.5h-11z" fill="#8fbf7a"/><path d="M5 13l5.5 5.5v5L5 18z" fill="#b98f5e"/><path d="M10.5 18.5h11v5h-11z" fill="#a47a4b"/><path d="M21.5 18.5L27 13v5l-5.5 5.5z" fill="#8f6a3f"/><path d="M16 5.2l3.6 1.9L16 9l-3.6-1.9z" fill="#f0a98c"/><path d="M12.4 7.1L16 9v4.2l-3.6-1.9z" fill="#c8643b"/><path d="M16 9l3.6-1.9v4.2L16 13.2z" fill="#a94f2c"/></svg><span>NCCU 3D導覽網站小幫手</span><button type="button" id="about" class="info" aria-label="關於這個小工具" title="關於這個小工具"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7.6" r="1.4" fill="currentColor"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></h1></header>
 <main>
  <section class="col" aria-label="貼上內容">
-  <div id="aibar"><div class="aibtn"><button type="button" id="aiopen" class="pri">用 AI 整理文件</button><span class="mut">上傳 Word、簡報、Excel、PDF，AI 幫你整理成導覽網站資料。</span></div><button type="button" id="how" hidden>手動整理說明</button></div>
+  <div class="row"><button type="button" id="dopen" class="pri">匯入文件（不用 AI）</button><button type="button" id="editbtn">表格修補</button></div>
+  <div id="aibar"><div class="aibtn"><button type="button" id="aiopen">進階：用 AI 整理文件</button><span class="mut">需政大帳號；文字會送到 AI 服務。</span></div><button type="button" id="how" hidden>手動整理說明</button></div>
   <textarea id="src" spellcheck="false" aria-label="導覽網站資料" placeholder="把導覽網站資料貼在這裡～&#10;（每張表前面有「## 1_全站設定」這類標題；&#10;可以是 AI 給的表格，也可以直接從 Excel 複製貼上）"></textarea>
   <div class="row"><button id="load">載入範例看看</button><button id="file">從檔案載入</button><button id="dl" class="pri" disabled>下載我的導覽網站</button></div>
+  <div id="notes" role="status" hidden></div>
   <div id="msg" aria-live="polite"></div>
   <input type="file" id="fi" accept=".md,.txt,.tsv,.csv" hidden>
  </section>
@@ -73,6 +76,7 @@ dialog{width:min(720px,94vw);max-height:88vh;border:0;border-radius:16px;padding
 <p>v2.0（2026-12-21）：新增「用 AI 整理文件」（含個資檢查）。</p>
 </div></dialog>
 <!--__AI_HTML__-->
+<!--__DIRECT_HTML__-->
 <script type="application/json" id="sample">__SAMPLE__</script>
 <script type="text/plain" id="pdfjs-lib">__PDFJS_LIB__</script>
 <script type="text/plain" id="pdfjs-worker">__PDFJS_WORKER__</script>
@@ -135,6 +139,7 @@ function check(X,seen){
  const nc=cats.size,ns=(X["3_步驟表"]||[]).length;
  if(nc&&(nc<4||nc>6))warn.push("分類有 "+nc+" 個，建議 4–6 個，超過 7 個讀者會記不住顏色。");
  if(ns&&(ns<6||ns>12))warn.push("導覽有 "+ns+" 步，建議 6–12 步。");
+ Direct.diagnose(X).filter(d=>d.reason.indexOf("重複")>=0).forEach(d=>todo.push("「"+d.sheet+"」第 "+d.row+" 列的"+d.reason+"。"));
  return {todo,warn,hint,summary:nc+" 個分類、"+(X["4_實體表"]||[]).length+" 個項目、導覽 "+ns+" 步"};
 }
 function toData(X){
@@ -202,6 +207,7 @@ function aiPrompt(){
  d.addEventListener("click",e=>{if(e.target===d)d.close()});
  $("#cp").onclick=async()=>{const txt=aiPrompt();try{await navigator.clipboard.writeText(txt);$("#cpok").textContent="已複製～去貼給 AI 吧"}catch(e){const r=document.createRange();r.selectNodeContents($("#pt"));const se=getSelection();se.removeAllRanges();se.addRange(r);$("#cpok").textContent="請按 Ctrl／⌘ + C 複製（已幫你選好）"}}})();
 /*__AI_JS__*/
+/*__DIRECT_JS__*/
 window.__b={parse,check,toData,run,aiPrompt,setText:v=>{$("#src").value=v;run()}};
 </script>
 </body>

@@ -32,3 +32,20 @@ maint/relay/          AI 中繼站（Google Apps Script）Code.gs；金鑰只放
 - 網站會依電腦時間自動切換白天／夜晚，並有合成音效（預設關閉，可手動開啟）；場景用 instancing 優化，手機較順（見 `references/設計規格.md`）。
 - 需要 WebGL 的瀏覽器（近幾年的 Chrome、Edge、Safari、Firefox 都可以）。
 - 圖片需自行放進 `images/` 資料夾；沒放的圖會自動隱藏。
+
+## 不用 AI 直接匯入
+
+「匯入文件（不用 AI）」在瀏覽器本機依固定規則整理：標題層級或縮排決定分類與項目，不改寫內容。支援 .docx、.pptx、.xlsx、.md、.txt 與貼上的大綱，不支援 PDF。圖片不匯入；開場標語、收束結語與分類顏色由系統代填，請自行修改。「表格修補」可逐格修改並復原。
+
+## 文字版
+
+WebGL 不能用、3D 畫面中斷，或按右上角「文字版」時，改顯示完整的 2D 內容。沒有自動偵測畫面卡頓。
+
+## 維護測試
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r maint/requirements-dev.txt && npm ci
+```
+
+改了 `maint/engine-source/flat.*` 後先跑 `python3 maint/integrate_flat.py`，再跑 `python3 maint/make_builder.py .`。
+

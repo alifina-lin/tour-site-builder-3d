@@ -15,7 +15,7 @@ src = rd("builder.src.html")
 engine = (skill / "assets/engine.html").read_text(encoding="utf-8")
 sample = (skill / "examples/範例內容.md").read_text(encoding="utf-8")
 relay = (here / "relay/RELAY_URL.txt").read_text(encoding="utf-8").strip() if (here / "relay/RELAY_URL.txt").exists() else ""
-for k in ("__ENGINE__", "__SAMPLE__", "/*__AI_CSS__*/", "<!--__AI_HTML__-->", "/*__AI_JS__*/", "__PDFJS_LIB__", "__PDFJS_WORKER__"):
+for k in ("__ENGINE__", "__SAMPLE__", "/*__AI_CSS__*/", "<!--__AI_HTML__-->", "/*__AI_JS__*/", "/*__DIRECT_CSS__*/", "<!--__DIRECT_HTML__-->", "/*__DIRECT_JS__*/", "__PDFJS_LIB__", "__PDFJS_WORKER__"):
     assert src.count(k) == 1, k
 cid = (here / "relay/GOOGLE_CLIENT_ID.txt").read_text(encoding="utf-8").strip() if (here / "relay/GOOGLE_CLIENT_ID.txt").exists() else ""
 cid = next((l.strip() for l in cid.splitlines() if l.strip() and not l.strip().startswith("#")), "")
@@ -24,6 +24,8 @@ aijs = rd("shared/nccu-login.js") + "\n" + rd("ai/pii.js") + "\n" + rd("ai/docre
 out = (src.replace("__ENGINE__", js(engine)).replace("__SAMPLE__", js(sample))
           .replace("/*__AI_CSS__*/", rd("ai/ai.css")).replace("<!--__AI_HTML__-->", rd("ai/ai.html"))
           .replace("/*__AI_JS__*/", aijs)
+          .replace("/*__DIRECT_CSS__*/", rd("direct/direct.css")).replace("<!--__DIRECT_HTML__-->", rd("direct/direct.html"))
+          .replace("/*__DIRECT_JS__*/", rd("direct/convert.js") + "\n" + rd("direct/ui.js"))
           .replace("__PDFJS_LIB__", gz64("ai/vendor/pdf.min.js")).replace("__PDFJS_WORKER__", gz64("ai/vendor/pdf.worker.min.js")))
 dst = skill / "assets/builder3d.html"; dst.write_text(out, encoding="utf-8"); print("輸出", dst, round(len(out.encode())/1024), "KB", "｜中繼站網址：" + (relay or "（未設定）"))
 (skill / "index.html").write_text(out, encoding="utf-8")  # 根目錄的 index.html 與小幫手頁面相同，方便用 GitHub Pages 分享

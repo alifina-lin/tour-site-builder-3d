@@ -38,7 +38,7 @@ class Box:
             self.external.append(r.request.url)
             r.abort()
         pg.route("**/*", route)
-        pg.on("pageerror", lambda e: self.errors.append(str(e)))
+        pg.on("pageerror", lambda e: self.errors.append(str(e.stack or e)))
         pg.on("console", lambda m: self.errors.append(m.text) if m.type == "error" else None)
         if nogl:
             pg.add_init_script(NOGL)

@@ -3,5 +3,14 @@
   "private": true,
   "devDependencies": {
     "axe-core": "4.14.1"
+  },
+  "scripts": {
+    "test:regression": "sh maint/run_regression.sh",
+    "test:parsers": ".venv/bin/python -m pytest -q -p no:cacheprovider maint/tests_p2/test_parsers.py",
+    "test:repair": ".venv/bin/python -m pytest -q -p no:cacheprovider maint/tests_p2/test_repair.py",
+    "test:scenes": ".venv/bin/python -m pytest -q -p no:cacheprovider maint/tests_p2/test_scenes.py",
+    "test:fallback": ".venv/bin/python -m pytest -q -p no:cacheprovider maint/tests_p2/test_fallback.py",
+    "test:offline": ".venv/bin/python -m pytest -q -p no:cacheprovider maint/tests_p2/test_offline.py",
+    "test:a11y": ".venv/bin/python -m pytest -q -p no:cacheprovider maint/tests_p2/test_a11y.py"
   }
 }
